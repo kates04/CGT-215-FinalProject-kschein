@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CGT-215-FinalProject-kschein.vcxproj" />
+  <Project Path="CGT-215-FinalProject-kschein.vcxproj" Id="ced8b474-4289-460a-ae54-91100851a4c9" />
 </Solution>

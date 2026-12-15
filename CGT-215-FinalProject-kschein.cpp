@@ -5,6 +5,7 @@
 #include <SFPhysics.h>
 #include <vector>
 #include <cmath>
+#include <SFML/Audio.hpp>
 
 using namespace std;
 using namespace sf;
@@ -25,6 +26,15 @@ int main()
 
 	// Create the ball
 	PhysicsCircle ball;
+
+	// Load ball bouncing sound
+	SoundBuffer ballBounceBuffer;
+	if (!ballBounceBuffer.loadFromFile("mixkit-game-ball-tap-2073.wav")) {
+		cout << "Error loading ball sound" << endl;
+		return 1;
+	}
+	Sound ballBounceSound;
+	ballBounceSound.setBuffer(ballBounceBuffer);
 	ball.setCenter(Vector2f(680, 900));
 	ball.setRadius(15);
 	ball.setVelocity(Vector2f(ballStartSpeed, -ballStartSpeed));
@@ -199,9 +209,12 @@ int main()
 		};
 
 
-	// Detect when the ball collides with a brick
-	ball.onCollision = [&ball, &bricks, &brickHitsRemaining, &brickDestroyed]
+	// Detect when the ball collides with an object
+	ball.onCollision = [&ball, &bricks, &brickHitsRemaining, &brickDestroyed, &ballBounceSound]
 	(PhysicsBodyCollisionResult result) {
+
+		// Play bouncing sound
+		ballBounceSound.play();
 
 		PhysicsBody* otherBody = nullptr;
 
